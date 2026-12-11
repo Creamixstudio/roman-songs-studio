@@ -87,10 +87,18 @@ body{font-family:Arial,Helvetica,sans-serif}
 
 #noviy-god .player video {display:block;width:min(100%,180px);height:auto;margin-top:14px;border-radius:8px}
 @media(min-width:761px){.news-clips{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#studio-news,
+
+/* Показываем два старых студийных видео */
+#studio-news .news-clips {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Третье видео оставляем скрытым */
+#studio-news .news-clips video:nth-child(3),
 #noviy-god video {
   display: none !important;
 }
+
 .sold-badge {
   display: none !important;
 }
