@@ -670,22 +670,27 @@ html.new-year-active .ny-standard{display:none!important}
 .ny-frost span:nth-child(8){bottom:-18px;right:13px;font-size:36px;transform:rotate(-12deg)}
 @media(max-width:650px){#new-year-offer .ny-banner-link{border-radius:8px 8px 0 0}#new-year-offer .ny-banner-footer{border-radius:0 0 8px 8px}.ny-frost span:nth-child(1),.ny-frost span:nth-child(4){font-size:27px;top:-12px}.ny-frost span:nth-child(1){left:-12px}.ny-frost span:nth-child(4){right:-12px}.ny-frost span:nth-child(3),.ny-frost span:nth-child(6){font-size:21px}.ny-frost span:nth-child(3){left:-14px}.ny-frost span:nth-child(6){right:-14px}.ny-frost span:nth-child(2){left:-10px}.ny-frost span:nth-child(5){right:-10px}.ny-frost span:nth-child(8){font-size:25px;bottom:-12px}}
 
-/* Ненавязчивая новогодняя мишура вдоль краёв всей страницы. */
-#ny-site-decor{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-#ny-site-decor::before,#ny-site-decor::after{content:"";position:absolute;top:0;bottom:0;width:28px;background-image:url('creamix-holiday-tinsel.webp');background-repeat:repeat-y;background-size:28px auto;opacity:.72}
-#ny-site-decor::before{left:-2px;background-position:top left}
-#ny-site-decor::after{right:-2px;background-position:center right;transform:scaleX(-1)}
-#ny-site-decor span{position:absolute;color:#d9efef;opacity:.46;font-family:Georgia,serif;font-size:16px;line-height:1;text-shadow:0 0 10px rgba(181,235,229,.5)}
-#ny-site-decor span:nth-child(1){left:32px;top:14%;font-size:20px;transform:rotate(-10deg)}
-#ny-site-decor span:nth-child(2){left:38px;top:43%;font-size:12px}
-#ny-site-decor span:nth-child(3){left:30px;top:80%;font-size:16px}
-#ny-site-decor span:nth-child(4){right:35px;top:25%;font-size:13px}
-#ny-site-decor span:nth-child(5){right:31px;top:58%;font-size:19px;transform:rotate(15deg)}
-#ny-site-decor span:nth-child(6){right:34px;top:91%;font-size:13px}
-@media(max-width:900px){#ny-site-decor::before,#ny-site-decor::after{width:17px;background-size:17px auto;opacity:.62}#ny-site-decor span{display:none}}
-@media(max-width:650px){#ny-site-decor::before,#ny-site-decor::after{width:11px;background-size:11px auto;opacity:.62}}
-@media(forced-colors:active){#ny-site-decor{display:none!important}}
-</style><script>document.documentElement.classList.toggle('new-year-active',Date.now()<Date.parse('2027-01-01T00:00:00+03:00'));</script></head><body><div id="ny-site-decor" class="ny-only" aria-hidden="true"><span>❄︎</span><span>✳︎</span><span>❄︎</span><span>✳︎</span><span>❄︎</span><span>❄︎</span></div><div class="wrap"><nav><a class="brand" href="#">CREAMIX STUDIO<span>АВТОРСКАЯ МУЗЫКА</span></a><div class="navlinks"><a href="#music">Музыка</a><a href="#prices">Стоимость</a><a href="#process">Как это работает</a></div><a class="pill" href="#order">Обсудить песню ↗</a></nav><main><header class="hero"><div class="hero-studio" aria-hidden="true"></div><div class="hero-content"><h1>CREAMIX<span>STUDIO</span></h1>
+
+/* Новогодний декор: отдельные свисающие гирлянды и снежинки в разных частях сайта. */
+.ny-decor-host{position:relative}
+.ny-drape{position:absolute;display:block;width:clamp(145px,15vw,218px);aspect-ratio:3/2;top:-20px;right:-20px;z-index:3;pointer-events:none;background:url('creamix-tinsel-drape.webp') center/contain no-repeat;opacity:.94;transform:rotate(2deg)}
+.ny-drape--left{right:auto;left:-24px;transform:scaleX(-1) rotate(4deg)}
+.ny-drape--compact{width:clamp(125px,12vw,175px);top:-17px}
+.ny-drape--contact{top:64px;right:-17px}
+#new-year-offer .ny-drape{top:-19px;right:-16px;width:clamp(125px,15vw,201px)}
+#music .ny-drape{top:-9px}
+#sold .ny-drape{top:-31px}
+.ny-snow-field{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible}
+.ny-snowflake{position:absolute;line-height:1;font-family:Georgia,serif;color:#d9efef;opacity:var(--flake-opacity,.65);font-size:var(--flake-size,22px);transform:rotate(var(--flake-rotation,0deg));text-shadow:0 0 9px rgba(181,235,229,.48),0 0 15px rgba(245,191,218,.22)}
+.ny-snowflake--left{left:var(--flake-offset,-24px)}
+.ny-snowflake--right{right:var(--flake-offset,-24px)}
+.ny-snowflake:nth-child(3n){color:#f6d2e1}
+.ny-snowflake:nth-child(5n){color:#f3e5bf}
+@media(min-width:1440px){.ny-drape--left{left:-30px}.ny-drape{right:-24px}}
+@media(max-width:900px){.ny-drape{right:-15px;width:clamp(110px,18vw,165px)}.ny-drape--left{left:-14px;right:auto}.ny-snowflake--left{left:-13px}.ny-snowflake--right{right:-13px}.ny-snowflake{font-size:clamp(12px,var(--flake-size,20px),22px)}}
+@media(max-width:650px){.ny-drape{width:110px;top:-13px;right:-12px}.ny-drape--left{left:-12px;right:auto}.ny-drape--compact{width:95px}.ny-drape--contact{top:39px}.ny-snowflake{font-size:clamp(11px,var(--flake-size,18px),17px);opacity:.62}#new-year-offer .ny-drape{width:96px;top:-12px;right:-10px}#sold .ny-drape{top:-24px}}
+@media(forced-colors:active){.ny-drape,.ny-snow-field{display:none!important}}
+</style><script>document.documentElement.classList.toggle('new-year-active',Date.now()<Date.parse('2027-01-01T00:00:00+03:00'));</script></head><body><div class="wrap"><nav><a class="brand" href="#">CREAMIX STUDIO<span>АВТОРСКАЯ МУЗЫКА</span></a><div class="navlinks"><a href="#music">Музыка</a><a href="#prices">Стоимость</a><a href="#process">Как это работает</a></div><a class="pill" href="#order">Обсудить песню ↗</a></nav><main><header class="hero"><div class="hero-studio" aria-hidden="true"></div><div class="hero-content"><h1>CREAMIX<span>STUDIO</span></h1>
 <p class="intro">
   Выбирайте готовую песню или закажите свою на близкую вам тему.
 </p>
@@ -703,11 +708,9 @@ html.new-year-active .ny-standard{display:none!important}
   <a class="btn btn-secondary" href="#prices" aria-label="Узнать стоимость"><span class="hero-action-label">Узнать стоимость</span><span class="hero-action-compact">Стоимость</span><span class="hero-action-arrow" aria-hidden="true">↗</span></a>
   <a class="btn btn-secondary" href="#terms" aria-label="Условия сотрудничества"><span class="hero-action-label">Условия сотрудничества</span><span class="hero-action-compact">Условия</span><span class="hero-action-arrow" aria-hidden="true">↗</span></a>
 </div></div></header><section id="new-year-offer" class="ny-only" aria-label="Новогоднее предложение Creamix Studio">
-  <div class="ny-frost" aria-hidden="true">
-    <span>❄︎</span><span>✳︎</span><span>❄︎</span><span>❄︎</span><span>✳︎</span><span>❄︎</span><span>✳︎</span><span>❄︎</span>
-  </div>
+  
   <a class="ny-banner-link" href="#prices" aria-label="Посмотреть новогодние цены: две песни 100 000 рублей, три песни 135 000 рублей, четыре песни 180 000 рублей">
-    <img src="creamix-new-year-2026-clef.webp" width="1672" height="941" alt="Ёлка из виниловых пластинок со скрипичным ключом. Новогодняя акция до 31 декабря: 2 песни — 100 000 ₽, 3 песни — 135 000 ₽, 4 песни — 180 000 ₽." loading="eager" decoding="async">
+    <img src="creamix-new-year-2026.webp" width="1672" height="941" alt="Ёлка из виниловых пластинок с золотой звездой. Новогодняя акция до 31 декабря: 2 песни — 100 000 ₽, 3 песни — 135 000 ₽, 4 песни — 180 000 ₽." loading="eager" decoding="async">
   </a>
   <div class="ny-banner-footer"><span>Специальные цены на готовые авторские песни до 31 декабря включительно.</span><a class="btn" href="#music">Выбрать песни ↗</a></div>
 </section><div class="strip"><span>ДЛЯ СОЛЬНЫХ ВЫСТУПЛЕНИЙ</span><span>ДЛЯ КОНКУРСОВ</span><span>ДЛЯ ПЕРВОГО РЕЛИЗА</span></div><section id="music"><div class="section-head"><div><div class="eyebrow">01 / Музыка</div><h2>Сначала — послушайте.</h2></div><p class="aside">Слушайте отрывки и выбирайте свою песню. Каталог постепенно пополняется.</p></div><h3 style="font-size:23px;font-weight:500;margin:0 0 24px">Детские песни</h3><article class="track" id="babushka"><div class="cover song-cover"><img src="creamix-emblem.svg" alt="Эмблема Creamix Studio" width="120" height="120"></div><div><span class="tag">Демо · в продаже</span><h3 style="margin-top:10px">Бабушка</h3><p>Отрывок · 1:16</p><a class="small-link choose" href="#order" data-format="Готовая песня" data-song="Бабушка">Хочу эту песню ↗</a></div><div class="player"><audio controls preload="none" aria-label="Бабушка — отрывок детской песни" src="babushka.mp3"></audio><p>Ознакомительный фрагмент песни.</p></div></article><article class="track" id="mama-kupi"><div class="cover song-cover"><img src="creamix-emblem.svg" alt="Эмблема Creamix Studio" width="120" height="120"></div><div><span class="tag">Демо · в продаже</span><h3 style="margin-top:10px">Мама, купи</h3><p>Отрывок · 0:59</p><a class="small-link choose" href="#order" data-format="Готовая песня" data-song="Мама, купи">Хочу эту песню ↗</a></div><div class="player"><audio controls preload="metadata" aria-label="Мама, купи — отрывок детской песни" src="mama-kupi.mp3"></audio><p>Ознакомительный фрагмент песни.</p></div></article><article class="track" id="kapibara"><div class="cover song-cover"><img src="creamix-emblem.svg" alt="Эмблема Creamix Studio" width="120" height="120"></div><div><span class="tag">Демо · в продаже</span><h3 style="margin-top:10px">Капибара</h3><p>Отрывок · 0:48</p><a class="small-link choose" href="#order" data-format="Готовая песня" data-song="Капибара">Хочу эту песню ↗</a></div><div class="player"><audio controls preload="metadata" aria-label="Капибара — отрывок детской песни" src="kapibara.mp3"></audio><p>Ознакомительный фрагмент песни.</p></div></article><article class="track" id="eto-moy-stil"><div class="cover song-cover"><img src="creamix-emblem.svg" alt="Эмблема Creamix Studio" width="120" height="120"></div><div><span class="tag">Демо · в продаже</span><h3 style="margin-top:10px">Это мой стиль</h3><p>Отрывок · 1:25</p><a class="small-link choose" href="#order" data-format="Готовая песня" data-song="Это мой стиль">Хочу эту песню ↗</a></div><div class="player"><audio controls preload="metadata" aria-label="Это мой стиль — отрывок детской песни" src="eto-moy-stil.mp3"></audio><p>Ознакомительный фрагмент песни.</p></div></article><article class="track" id="kukla"><div class="cover song-cover"><img src="creamix-emblem.svg" alt="Эмблема Creamix Studio" width="120" height="120"></div><div><span class="tag">Демо · в продаже</span><h3 style="margin-top:10px">Кукла</h3><p>Отрывок · 1:16</p><a class="small-link choose" href="#order" data-format="Готовая песня" data-song="кукла
@@ -1418,5 +1421,60 @@ document.querySelectorAll('audio, video').forEach(player=>player.addEventListene
   
 <script src="creamix-extra-videos.js" defer></script>
 
+
+<script>
+(() => {
+  function addHolidayDecor(){
+    if(!document.documentElement.classList.contains('new-year-active')) return;
+    if(document.querySelector('.ny-drape')) return;
+    const drapes = [
+      ['#new-year-offer',''],
+      ['#about','ny-drape--left ny-drape--compact'],
+      ['#music',''],
+      ['#sold','ny-drape--left ny-drape--compact'],
+      ['#official-releases',''],
+      ['#studio-behind-scenes','ny-drape--left'],
+      ['#prices .prices','ny-drape--compact'],
+      ['#order','ny-drape--contact']
+    ];
+    drapes.forEach(([selector,variant]) => {
+      const host = document.querySelector(selector);
+      if(!host) return;
+      host.classList.add('ny-decor-host');
+      const decoration = document.createElement('span');
+      decoration.className = 'ny-drape ny-only ' + variant;
+      decoration.setAttribute('aria-hidden','true');
+      host.appendChild(decoration);
+    });
+    const blocks = [...document.querySelectorAll('main > header, main > section')];
+    const pattern = [
+      [9,20,20,0,-12],[24,15,32,1,16],[47,25,15,0,-28],
+      [69,23,26,1,25],[88,16,19,0,9],[96,28,30,1,-17]
+    ];
+    blocks.forEach((section,index) => {
+      section.classList.add('ny-decor-host');
+      const field = document.createElement('div');
+      field.className='ny-snow-field ny-only';
+      field.setAttribute('aria-hidden','true');
+      const count = index % 3 === 1 ? 5 : 4;
+      for(let j=0;j<count;j++){
+        const [y,out,size,side,rotation]=pattern[(j+index*2)%pattern.length];
+        const flake=document.createElement('span');
+        flake.className='ny-snowflake ny-snowflake--'+((side+index)%2?'right':'left');
+        flake.textContent=(j+index)%4===1?'✳︎':'❄︎';
+        flake.style.top=((y+index*7)%89+5)+'%';
+        flake.style.setProperty('--flake-offset','-'+out+'px');
+        flake.style.setProperty('--flake-size',size+'px');
+        flake.style.setProperty('--flake-rotation',rotation+'deg');
+        flake.style.setProperty('--flake-opacity',((j+index)%3===0?.75:.53).toString());
+        field.appendChild(flake);
+      }
+      section.appendChild(field);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addHolidayDecor,{once:true});
+  else addHolidayDecor();
+})();
+</script>
 </body></html>
 
