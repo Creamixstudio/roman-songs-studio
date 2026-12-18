@@ -667,7 +667,7 @@ html.new-year-active{--ny-ice-image:url('data:image/webp;base64,UklGRvqSAABXRUJQ
 @media(max-width:650px){#ny-window-frost i{width:29px;height:101px;opacity:.78}}
 @media(forced-colors:active){#ny-window-frost{display:none!important}}
 
-/* Снежинки на полях и морозные акценты в свободных промежутках. */
+/* Снежинки на полях и в свободных промежутках. */
 #ny-window-frost .ny-flake,
 .ny-mid-decor .ny-flake{position:absolute;display:block;line-height:1;font-family:Georgia,"Times New Roman",serif;color:#d9eff0;opacity:var(--op,.76);font-size:var(--size,22px);transform:rotate(var(--turn,0deg));text-shadow:0 0 8px #c4eeeb65,0 0 13px #efb4d040;pointer-events:none}
 #ny-window-frost .ny-flake{top:var(--at);left:var(--left,auto);right:var(--right,auto)}
@@ -675,11 +675,24 @@ html.new-year-active{--ny-ice-image:url('data:image/webp;base64,UklGRvqSAABXRUJQ
 #ny-window-frost .ny-flake:nth-of-type(5n){color:#f3e5c4}
 .ny-center-anchor{position:relative}
 .ny-mid-decor{position:absolute;top:clamp(22px,3vw,40px);left:var(--mid,50%);width:170px;height:48px;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
-.ny-mid-ice{position:absolute;left:50%;top:50%;width:48px;height:154px;transform:translate(-50%,-50%) rotate(90deg);background:var(--ny-ice-image) center/100% 100% no-repeat;opacity:.82;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 85%,transparent)}
 .ny-mid-decor .ny-flake{left:var(--x);top:var(--y);font-size:var(--size);opacity:.69}
 @media(max-width:900px){#ny-window-frost .ny-flake{font-size:calc(var(--size,22px)*.76)}.ny-mid-decor{transform:translate(-50%,-50%) scale(.8)}}
 @media(max-width:650px){#ny-window-frost .ny-flake{font-size:clamp(11px,calc(var(--size,22px)*.62),18px);left:var(--mleft,auto);right:var(--mright,auto)}.ny-mid-decor{top:20px;transform:translate(-50%,-50%) scale(.63)}}
 @media(forced-colors:active){.ny-mid-decor{display:none!important}}
+
+/* Лёгкий снег поверх всей страницы, без перехвата нажатий. */
+#ny-snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:7;contain:strict}
+#ny-snowfall .ny-falling-flake{position:absolute;top:0;left:var(--x);color:#e9f9ff;opacity:var(--op);font-family:Georgia,"Times New Roman",serif;font-size:var(--s);line-height:1;text-shadow:0 0 7px #c9e8f480;will-change:transform;animation:ny-snowfall var(--dur) linear var(--delay) infinite}
+#ny-snowfall .ny-falling-dot{width:var(--s);height:var(--s);border-radius:50%;background:#e5f8ff;box-shadow:0 0 5px #d6f1ff80}
+@keyframes ny-snowfall{
+  0%{transform:translate3d(0,-7vh,0) rotate(0deg)}
+  25%{transform:translate3d(var(--sway),22vh,0) rotate(34deg)}
+  50%{transform:translate3d(0,51vh,0) rotate(70deg)}
+  75%{transform:translate3d(var(--sway),80vh,0) rotate(106deg)}
+  100%{transform:translate3d(var(--drift),109vh,0) rotate(140deg)}
+}
+@media(max-width:650px){#ny-snowfall .ny-falling-flake:nth-child(n+24){display:none}#ny-snowfall .ny-falling-flake{opacity:calc(var(--op)*.85)}}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){#ny-snowfall{display:none!important}}
 </style><script>document.documentElement.classList.toggle('new-year-active',Date.now()<Date.parse('2027-01-01T00:00:00+03:00'));</script></head><body><div class="wrap"><nav><a class="brand" href="#">CREAMIX STUDIO<span>АВТОРСКАЯ МУЗЫКА</span></a><div class="navlinks"><a href="#music">Музыка</a><a href="#prices">Стоимость</a><a href="#process">Как это работает</a></div><a class="pill" href="#order">Обсудить песню ↗</a></nav><main><header class="hero"><div class="hero-studio" aria-hidden="true"></div><div class="hero-content"><h1>CREAMIX<span>STUDIO</span></h1>
 <p class="intro">
   Выбирайте готовую песню или закажите свою на близкую вам тему.
@@ -1464,11 +1477,62 @@ document.querySelectorAll('audio, video').forEach(player=>player.addEventListene
     decor.className='ny-mid-decor ny-only';
     decor.setAttribute('aria-hidden','true');
     decor.style.setProperty('--mid',x);
-    decor.innerHTML='<i class="ny-mid-ice"></i><span class="ny-flake" style="--x:7%;--y:18%;--size:17px;--turn:-15deg">❄︎</span><span class="ny-flake" style="--x:86%;--y:42%;--size:21px;--turn:12deg">❄︎</span>';
+    const layouts=[
+      [[9,11,15,-18],[43,31,26,12],[88,6,12,24]],
+      [[6,30,22,18],[49,8,13,-12],[80,34,17,28]],
+      [[12,5,16,-7],[57,27,25,-20],[93,13,12,10]],
+      [[5,25,14,22],[38,6,24,-17],[87,27,18,8]],
+      [[10,10,25,-12],[58,30,14,18],[86,4,19,-24]]
+    ];
+    decor.innerHTML=layouts[i].map(([x,y,size,turn])=>'<span class="ny-flake" style="--x:'+x+'%;--y:'+y+'%;--size:'+size+'px;--turn:'+turn+'deg">❄︎</span>').join('');
     section.append(decor);
   });
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',add,{once:true}):add();
 })();
 </script>
+<div id="ny-snowfall" class="ny-only" aria-hidden="true">
+<span class="ny-falling-flake" style="--x:0.18%;--s:17.1px;--op:0.62;--dur:16.0s;--delay:-4.5s;--sway:-20.4px;--drift:-36.8px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:4.04%;--s:2.1px;--op:0.51;--dur:14.6s;--delay:-9.5s;--sway:23.1px;--drift:43.9px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:5.16%;--s:2.6px;--op:0.42;--dur:13.0s;--delay:-11.9s;--sway:-27.1px;--drift:-43.4px"></span>
+<span class="ny-falling-flake" style="--x:8.47%;--s:10.3px;--op:0.54;--dur:22.3s;--delay:-10.7s;--sway:18.4px;--drift:21.8px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:10.25%;--s:4.5px;--op:0.34;--dur:24.8s;--delay:-15.4s;--sway:-18.1px;--drift:-34.1px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:13.30%;--s:2.2px;--op:0.26;--dur:13.1s;--delay:-4.9s;--sway:16.2px;--drift:20.4px"></span>
+<span class="ny-falling-flake" style="--x:16.00%;--s:13.8px;--op:0.44;--dur:17.7s;--delay:-10.5s;--sway:-15.3px;--drift:-28.6px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:16.82%;--s:2.4px;--op:0.32;--dur:23.8s;--delay:-20.6s;--sway:27.0px;--drift:31.8px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:20.90%;--s:2.1px;--op:0.48;--dur:21.2s;--delay:-2.1s;--sway:-26.3px;--drift:-32.6px"></span>
+<span class="ny-falling-flake" style="--x:21.74%;--s:10.9px;--op:0.52;--dur:21.6s;--delay:-1.5s;--sway:22.5px;--drift:36.0px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:25.45%;--s:2.4px;--op:0.55;--dur:16.5s;--delay:-2.6s;--sway:-20.2px;--drift:-30.8px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:26.80%;--s:2.2px;--op:0.53;--dur:16.3s;--delay:-12.7s;--sway:16.2px;--drift:25.9px"></span>
+<span class="ny-falling-flake" style="--x:29.31%;--s:10.5px;--op:0.58;--dur:24.5s;--delay:-20.8s;--sway:-27.7px;--drift:-36.7px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:32.58%;--s:3.8px;--op:0.56;--dur:26.4s;--delay:-2.3s;--sway:16.7px;--drift:32.7px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:33.66%;--s:2.9px;--op:0.59;--dur:13.4s;--delay:-8.1s;--sway:-15.9px;--drift:-21.6px"></span>
+<span class="ny-falling-flake" style="--x:36.73%;--s:10.3px;--op:0.60;--dur:21.9s;--delay:-16.2s;--sway:17.1px;--drift:20.9px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:39.32%;--s:2.4px;--op:0.55;--dur:16.6s;--delay:-15.2s;--sway:-15.4px;--drift:-17.9px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:41.27%;--s:2.5px;--op:0.44;--dur:14.6s;--delay:-11.7s;--sway:21.5px;--drift:21.8px"></span>
+<span class="ny-falling-flake" style="--x:44.82%;--s:9.3px;--op:0.29;--dur:21.6s;--delay:-13.3s;--sway:-19.7px;--drift:-31.0px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:47.06%;--s:5.0px;--op:0.28;--dur:27.1s;--delay:-9.9s;--sway:22.7px;--drift:45.1px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:49.15%;--s:2.3px;--op:0.40;--dur:20.3s;--delay:-18.1s;--sway:-19.5px;--drift:-38.1px"></span>
+<span class="ny-falling-flake" style="--x:51.26%;--s:16.3px;--op:0.34;--dur:14.3s;--delay:-11.1s;--sway:23.2px;--drift:25.5px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:53.83%;--s:3.5px;--op:0.60;--dur:23.0s;--delay:-1.7s;--sway:-24.7px;--drift:-40.0px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:55.52%;--s:4.1px;--op:0.31;--dur:20.3s;--delay:-19.5s;--sway:28.2px;--drift:37.9px"></span>
+<span class="ny-falling-flake" style="--x:58.03%;--s:10.4px;--op:0.37;--dur:27.5s;--delay:-26.4s;--sway:-18.8px;--drift:-24.6px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:59.58%;--s:3.0px;--op:0.40;--dur:15.3s;--delay:-12.0s;--sway:23.8px;--drift:24.7px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:62.81%;--s:4.7px;--op:0.28;--dur:14.2s;--delay:-0.4s;--sway:-20.5px;--drift:-23.9px"></span>
+<span class="ny-falling-flake" style="--x:64.44%;--s:12.7px;--op:0.30;--dur:17.1s;--delay:-6.4s;--sway:24.0px;--drift:37.0px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:67.02%;--s:3.7px;--op:0.49;--dur:25.5s;--delay:-13.6s;--sway:-27.0px;--drift:-31.2px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:70.84%;--s:3.2px;--op:0.40;--dur:26.3s;--delay:-23.3s;--sway:18.6px;--drift:27.5px"></span>
+<span class="ny-falling-flake" style="--x:72.46%;--s:9.3px;--op:0.44;--dur:24.9s;--delay:-22.4s;--sway:-16.3px;--drift:-28.1px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:75.06%;--s:3.8px;--op:0.32;--dur:14.7s;--delay:-4.4s;--sway:24.2px;--drift:44.4px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:76.30%;--s:4.2px;--op:0.40;--dur:13.5s;--delay:-11.2s;--sway:-16.1px;--drift:-20.9px"></span>
+<span class="ny-falling-flake" style="--x:80.09%;--s:11.0px;--op:0.44;--dur:23.1s;--delay:-14.5s;--sway:23.9px;--drift:43.3px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:81.33%;--s:2.3px;--op:0.41;--dur:20.8s;--delay:-18.2s;--sway:-18.6px;--drift:-29.4px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:83.69%;--s:2.3px;--op:0.42;--dur:23.6s;--delay:-10.5s;--sway:25.1px;--drift:43.4px"></span>
+<span class="ny-falling-flake" style="--x:87.01%;--s:17.5px;--op:0.43;--dur:25.1s;--delay:-24.0s;--sway:-19.6px;--drift:-20.0px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:88.40%;--s:2.7px;--op:0.34;--dur:22.7s;--delay:-3.1s;--sway:27.1px;--drift:52.6px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:90.81%;--s:2.6px;--op:0.27;--dur:21.4s;--delay:-15.8s;--sway:-21.3px;--drift:-21.6px"></span>
+<span class="ny-falling-flake" style="--x:93.53%;--s:10.8px;--op:0.32;--dur:19.4s;--delay:-4.8s;--sway:28.5px;--drift:50.3px">❄︎</span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:96.95%;--s:3.6px;--op:0.36;--dur:25.6s;--delay:-11.5s;--sway:-25.7px;--drift:-35.5px"></span>
+<span class="ny-falling-flake ny-falling-dot" style="--x:98.51%;--s:3.3px;--op:0.50;--dur:27.9s;--delay:-21.2s;--sway:18.8px;--drift:28.2px"></span>
+</div>
 </body></html>
 
