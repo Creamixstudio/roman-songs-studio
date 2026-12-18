@@ -570,6 +570,33 @@ letter.style.setProperty('-webkit-text-fill-color', shades[i % 7], 'important');
   }
 }
 
+
+/* Стоимость и условия сотрудничества */
+#prices .price > p{max-width:none}
+#prices .price .btn{margin-top:auto}
+#prices .package-table{width:100%;border-collapse:collapse;font-size:13px;margin:20px 0 22px;line-height:1.4;font-variant-numeric:tabular-nums}
+#prices .package-table th,#prices .package-table td{padding:12px 0;text-align:right;border-bottom:1px solid #ffffff1b;white-space:nowrap}
+#prices .package-table th{font-size:11px;color:var(--muted);font-weight:400}
+#prices .package-table th:first-child,#prices .package-table td:first-child{text-align:left}
+#prices .package-table td:nth-child(2){font-weight:600;color:#f4f0ed}
+#prices .package-table td:last-child{color:var(--teal)}
+#prices .package-table tr:last-child td{border-bottom:none}
+#prices .package-table tbody tr:nth-last-child(-n+2) td{color:var(--gold)}
+#prices .price .price-caption{font-size:12px;margin-top:0;color:var(--muted);line-height:1.6}
+#prices .terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:25px}
+#prices .term{border:1px solid var(--line);border-radius:12px;padding:26px;background:#191a20}
+#prices .term h3{font-size:20px;font-weight:500;margin:0 0 14px;color:#f4f0ed}
+#prices .term p{font-size:14px;line-height:1.75;color:var(--muted);margin:0 0 12px}
+#prices .term p:last-child{margin-bottom:0}
+#prices .term strong{font-weight:600;color:#f4f0ed}
+#prices .rush-row{display:flex;gap:16px;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+#prices .rush-row strong{white-space:nowrap;color:var(--teal)}
+#prices .rush-note{margin-top:14px!important}
+#prices .terms-heading{font-size:26px;margin:44px 0 12px;color:#f4f0ed;font-weight:500}
+#prices .custom{border-top:1px solid var(--line);margin-top:30px}
+#process{padding-top:18px}
+@media(max-width:650px){#prices .terms{grid-template-columns:1fr;gap:14px}#prices .term{padding:22px}#prices .package-table{font-size:12px}#prices .package-table th{font-size:10px}#prices .package-table th,#prices .package-table td{padding:11px 0}#prices .terms-heading{font-size:23px}#prices .rush-row{font-size:13px}#prices .price .money{font-size:39px}}
+
 </style></head><body><div class="wrap"><nav><a class="brand" href="#">CREAMIX STUDIO<span>АВТОРСКАЯ МУЗЫКА</span></a><div class="navlinks"><a href="#music">Музыка</a><a href="#prices">Стоимость</a><a href="#process">Как это работает</a></div><a class="pill" href="#order">Обсудить песню ↗</a></nav><main><header class="hero"><div class="hero-studio" aria-hidden="true"></div><div class="hero-content"><h1>CREAMIX<span>STUDIO</span></h1>
 <p class="intro">
   Выбирайте готовую песню или закажите свою на близкую вам тему.
@@ -595,7 +622,96 @@ letter.style.setProperty('-webkit-text-fill-color', shades[i % 7], 'important');
 <video controls playsinline preload="none" poster="new-year-takes.jpg" aria-label="Новогодняя песня — кадры из студии" src="234.mp4"></video>
 <video controls playsinline preload="none" width="720" height="1280" poster="devchonki-poster.jpg" aria-label="Новый год — видео из студии" src="IMG_1133.MOV"></video>
 </div></section>
-<section id="sold" class="sold-section" aria-labelledby="sold-title"><div class="section-head"><div><div class="eyebrow">Портфолио · проданные песни</div><h2 id="sold-title">Уже нашли свой голос.</h2></div><p class="aside">Эти песни уже нашли своих исполнителей. Здесь можно послушать отрывки наших работ.</p></div><article class="track sold-track" id="noviy-god"><div class="cover song-cover"><img src="creamix-emblem.svg" alt="Эмблема Creamix Studio" width="120" height="120"></div><div><span class="sold-badge">Продана</span><h3 style="margin-top:14px">Новый год</h3><p>Полная версия · Сведение и мастеринг</p><a class="small-link choose" href="#order" data-format="Новая песня на заказ. Нравится настроение песни «Новый год»">Заказать свою ↗</a></div><div class="player"><audio controls preload="metadata" aria-label="Новый год — отрывок проданной песни" src="noviy-god-final.mp3"></audio><video controls playsinline preload="none" width="720" height="1280" poster="devchonki-poster.jpg" aria-label="Новый год — видео из студии" src="IMG_1133.MOV"></video><p>Проданная песня · пример работы студии.</p></div></article><article class="track sold-track" id="podruzhki"><div class="cover song-cover"><img src="creamix-emblem.svg" alt="Эмблема Creamix Studio" width="120" height="120"></div><div><span class="sold-badge">Продана</span><h3 style="margin-top:14px">Подружки</h3><p>Отрывок · 0:47</p><a class="small-link choose" href="#order" data-format="Новая песня на заказ. Нравится настроение песни «Подружки»">Заказать свою ↗</a></div><div class="player"><audio controls preload="metadata" aria-label="Подружки — отрывок проданной песни" src="podruzhki.mp3"></audio><p>Проданная песня · пример работы студии.</p></div></article><div class="sold-note"><span>Нравится настроение или звучание? Создадим новую песню на близкую вам тему.</span><a class="btn btn-secondary choose" href="#order" data-format="Песня на заказ">Обсудить свою песню ↗</a></div></section><section class="services" aria-label="Аранжировки и запись"><div class="service-grid"><article class="service"><img src="studio.jpg" alt="Музыкальное оборудование в студии" loading="lazy"><h3>Аранжировки</h3><p>Звучание, которое раскрывает настроение песни и характер исполнителя.</p></article><article class="service"><img src="microphone.jpeg" alt="Студийный микрофон" loading="lazy"><h3>Запись и сведение</h3><p>Ваш голос и музыка — в готовом треке. Запись вокала, сведение и мастеринг в формате под ключ.</p></article></div></section><section id="prices"><div class="section-head"><div><div class="eyebrow">02 / Форматы работы</div><h2>От песни до готового трека.</h2></div><p class="aside">Можно взять готовую песню или пройти весь путь до записи и сведения.</p></div><div class="prices"><article class="price"><span class="tag">Есть где записаться</span><h3>Готовая песня</h3><div class="money"><small>от</small> 50 000 <small>₽</small></div><p>Выбирайте песню и работайте над исполнением со своим педагогом или студией.</p><ul><li>Текст и музыка</li><li>Аранжировка</li><li>Пример вокального исполнения</li><li>Отдельные дорожки проекта в WAV для сведения</li><li>MIDI-партии по запросу</li></ul><a class="btn choose" href="#order" data-format="Готовая песня">Обсудить покупку ↗</a></article><article class="price featured"><span class="tag">Весь процесс вместе</span><h3>Песня под ключ</h3><div class="money money-agreement">По договорённости</div><p>От выбранной песни до готового звучания с вашим голосом.</p><ul><li>Песня и аранжировка</li><li>Пример, как спеть</li><li>Запись вокала</li><li>Сведение и мастеринг</li></ul><a class="btn choose" href="#order" data-format="Песня под ключ">Обсудить запись ↗</a></article></div><div class="custom"><strong>Есть своя тема?</strong><span>Можно заказать песню об интересах, мечтах или событии. Обсудим настроение, звучание и стоимость индивидуально.</span><a class="small-link choose" href="#order" data-format="Песня на заказ">Хочу свою песню ↗</a></div></section><section id="process"><div class="eyebrow">03 / Как всё устроено</div><h2>Понятно на каждом этапе.</h2><div class="steps"><div class="step"><b>01 — ВЫБОР</b><h3>Определяемся с песней</h3><p>Вы выбираете готовый материал или рассказываете, о чём хочется спеть.</p></div><div class="step"><b>02 — ПОДГОТОВКА</b><h3>Разбираем исполнение</h3><p>Есть пример вокала: можно услышать мелодию, фразировку и настроение песни.</p></div><div class="step"><b>03 — РЕЗУЛЬТАТ</b><h3>Записываем ваш голос</h3><p>В формате под ключ — запись вокала, сведение и мастеринг. Детали, сроки и условия использования согласуем до начала работы.</p></div></div></section><section id="order"><div class="contact"><div><div class="eyebrow">04 / Начнём с идеи</div><h2>Какую песню<br>хочется спеть?</h2><p>Расскажите о возрасте исполнителя, любимой музыке и планах на песню.</p></div><div class="contact-links"><p id="contact-context" aria-live="polite">Выберите удобный мессенджер и напишите мне напрямую.</p><div class="contact-actions"><a id="contact-tg" class="btn" href="https://t.me/stawross?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B5%D1%81%D0%BD%D1%8E." target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a><a id="contact-wa" class="btn whatsapp" href="https://wa.me/995579045269?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B5%D1%81%D0%BD%D1%8E." target="_blank" rel="noopener noreferrer">Написать в WhatsApp ↗</a></div><p><a href="https://t.me/stawross" target="_blank" rel="noopener noreferrer">Telegram: @stawross</a><br><a href="https://wa.me/995579045269" target="_blank" rel="noopener noreferrer">WhatsApp: +995 579 045 269</a></p><p class="note">Откроется чат. Проверьте текст и нажмите «Отправить» в мессенджере.</p></div></div></section></main><footer>
+<section id="sold" class="sold-section" aria-labelledby="sold-title"><div class="section-head"><div><div class="eyebrow">Портфолио · проданные песни</div><h2 id="sold-title">Уже нашли свой голос.</h2></div><p class="aside">Эти песни уже нашли своих исполнителей. Здесь можно послушать отрывки наших работ.</p></div><article class="track sold-track" id="noviy-god"><div class="cover song-cover"><img src="creamix-emblem.svg" alt="Эмблема Creamix Studio" width="120" height="120"></div><div><span class="sold-badge">Продана</span><h3 style="margin-top:14px">Новый год</h3><p>Полная версия · Сведение и мастеринг</p><a class="small-link choose" href="#order" data-format="Новая песня на заказ. Нравится настроение песни «Новый год»">Заказать свою ↗</a></div><div class="player"><audio controls preload="metadata" aria-label="Новый год — отрывок проданной песни" src="noviy-god-final.mp3"></audio><video controls playsinline preload="none" width="720" height="1280" poster="devchonki-poster.jpg" aria-label="Новый год — видео из студии" src="IMG_1133.MOV"></video><p>Проданная песня · пример работы студии.</p></div></article><article class="track sold-track" id="podruzhki"><div class="cover song-cover"><img src="creamix-emblem.svg" alt="Эмблема Creamix Studio" width="120" height="120"></div><div><span class="sold-badge">Продана</span><h3 style="margin-top:14px">Подружки</h3><p>Отрывок · 0:47</p><a class="small-link choose" href="#order" data-format="Новая песня на заказ. Нравится настроение песни «Подружки»">Заказать свою ↗</a></div><div class="player"><audio controls preload="metadata" aria-label="Подружки — отрывок проданной песни" src="podruzhki.mp3"></audio><p>Проданная песня · пример работы студии.</p></div></article><div class="sold-note"><span>Нравится настроение или звучание? Создадим новую песню на близкую вам тему.</span><a class="btn btn-secondary choose" href="#order" data-format="Песня на заказ">Обсудить свою песню ↗</a></div></section><section class="services" aria-label="Аранжировки и запись"><div class="service-grid"><article class="service"><img src="studio.jpg" alt="Музыкальное оборудование в студии" loading="lazy"><h3>Аранжировки</h3><p>Звучание, которое раскрывает настроение песни и характер исполнителя.</p></article><article class="service"><img src="microphone.jpeg" alt="Студийный микрофон" loading="lazy"><h3>Запись и сведение</h3><p>Ваш голос и музыка — в готовом треке. Запись вокала, сведение и мастеринг в формате под ключ.</p></article></div></section>
+<section id="prices">
+  <div class="section-head">
+    <div><div class="eyebrow">02 / Форматы работы</div><h2>Стоимость и условия сотрудничества</h2></div>
+    <p class="aside">Готовые авторские песни, индивидуальные заказы и музыкальный продакшен.</p>
+  </div>
+  <div class="prices">
+    <article class="price">
+      <span class="tag">Готовые эксклюзивные песни</span>
+      <h3>Готовая песня</h3>
+      <div class="money">60 000 <small>₽</small></div>
+      <p>При покупке нескольких песен стоимость снижается: при выборе трёх песен цена составляет 50 000 ₽ за песню. Для пакетов из четырёх и пяти песен действуют дополнительные скидки.</p>
+      <table class="package-table" aria-label="Стоимость пакетов готовых песен">
+        <thead><tr><th scope="col">Количество</th><th scope="col">Стоимость</th><th scope="col">Экономия*</th></tr></thead>
+        <tbody>
+          <tr><td>1 песня</td><td>60 000 ₽</td><td>—</td></tr>
+          <tr><td>2 песни</td><td>110 000 ₽</td><td>10 000 ₽</td></tr>
+          <tr><td>3 песни</td><td>150 000 ₽</td><td>30 000 ₽</td></tr>
+          <tr><td>4 песни</td><td>180 000 ₽</td><td>60 000 ₽</td></tr>
+          <tr><td>5 песен</td><td>200 000 ₽</td><td>100 000 ₽</td></tr>
+        </tbody>
+      </table>
+      <p class="price-caption">* По сравнению с покупкой песен по отдельности. Пакетные предложения действуют при наличии нужного количества песен в каталоге.</p>
+      <ul>
+        <li>Авторская музыка, текст и аранжировка</li>
+        <li>Фонограмма и демонстрационная версия с вокалом в WAV</li>
+        <li>Отдельные дорожки проекта в WAV для сведения</li>
+        <li>MIDI-партии по запросу</li>
+      </ul>
+      <a class="btn choose" href="#order" data-format="Покупка готовых песен">Обсудить покупку ↗</a>
+    </article>
+    <article class="price featured">
+      <span class="tag">Создание с нуля</span>
+      <h3>Индивидуальная песня</h3>
+      <div class="money">80 000 <small>₽</small></div>
+      <p>Песня создаётся с учётом возраста исполнителя, музыкальных предпочтений, тематики и пожеланий заказчика.</p>
+      <ul>
+        <li>Написание оригинального текста и музыки</li>
+        <li>Создание индивидуальной аранжировки</li>
+        <li>Демонстрационная версия с вокалом и фонограмма в WAV</li>
+        <li>Текст песни</li>
+        <li>Два раунда правок на этапе создания</li>
+      </ul>
+      <p>Стандартный срок: 10–14 рабочих дней. Предоплата 50%.</p>
+      <a class="btn choose" href="#order" data-format="Индивидуальная песня на заказ">Заказать свою песню ↗</a>
+    </article>
+  </div>
+  <h3 class="terms-heading">Условия работы</h3>
+  <div class="terms">
+    <article class="term">
+      <h3>Оплата</h3>
+      <p><strong>Готовые песни:</strong> 100% оплата перед передачей материалов.</p>
+      <p><strong>Индивидуальный заказ:</strong> предоплата 50% перед началом работы. Оставшиеся 50% оплачиваются после согласования финальной версии, перед передачей файлов.</p>
+      <p>При отмене индивидуального заказа по инициативе заказчика стоимость фактически выполненной работы и понесённых расходов удерживается из внесённой суммы. Условия фиксируются при оформлении заказа.</p>
+    </article>
+    <article class="term">
+      <h3>Правки и согласование</h3>
+      <p>В стоимость индивидуальной песни входят два раунда правок, которые вносятся на этапе создания. Пожелания согласовываются поэтапно; для каждого раунда замечания передаются одним списком.</p>
+      <p>После утверждения финальной версии существенные изменения текста, мелодии, структуры или аранжировки, а также изменение согласованной концепции и дополнительные правки оплачиваются отдельно.</p>
+      <p>Возможность небольших изменений после сдачи проекта обсуждается индивидуально.</p>
+    </article>
+    <article class="term">
+      <h3>Сроки и срочные заказы</h3>
+      <div class="rush-row"><span>10–14 рабочих дней</span><strong>80 000 ₽</strong></div>
+      <div class="rush-row"><span>3–5 дней</span><strong>от 100 000 ₽</strong></div>
+      <div class="rush-row"><span>До 48 часов</span><strong>от 120 000 ₽</strong></div>
+      <p class="rush-note">Сроки согласовываются с учётом сложности проекта и загруженности студии. Срочные заказы принимаются при наличии возможности и своевременном согласовании материала. Доплата за срочность рассчитывается индивидуально, ориентир — 25–50%.</p>
+    </article>
+    <article class="term">
+      <h3>Эксклюзивность и материалы</h3>
+      <p>Каждая песня продаётся эксклюзивно одному заказчику и снимается с дальнейшей продажи. Условия использования и объём передаваемых прав согласовываются отдельно.</p>
+      <p>Заказчик получает текст, фонограмму и демонстрационную версию с вокалом в WAV. Запись вокала исполнителя, его обработка, сведение и мастеринг оплачиваются отдельно.</p>
+    </article>
+  </div>
+  <div class="custom">
+    <strong>Песня под ключ</strong>
+    <span>От песни до готового релиза с вашим голосом: запись вокала, его обработка, сведение и мастеринг. Стоимость рассчитывается индивидуально.</span>
+    <a class="small-link choose" href="#order" data-format="Песня под ключ">Обсудить запись ↗</a>
+  </div>
+</section>
+<section id="process">
+  <div class="eyebrow">03 / Как всё устроено</div>
+  <h2>Этапы индивидуального заказа</h2>
+  <div class="steps">
+    <div class="step"><b>01 / КОНЦЕПЦИЯ</b><h3>Текст и мелодия</h3><p>Обсуждаем тему, настроение, референсы. Начинаем работу после согласования задачи и предоплаты.</p></div>
+    <div class="step"><b>02 / АРАНЖИРОВКА</b><h3>Создание песни</h3><p>Создаём аранжировку и демонстрационную версию, согласовываем звучание и вносим правки в пределах утверждённой концепции.</p></div>
+    <div class="step"><b>03 / РЕЗУЛЬТАТ</b><h3>Передача материалов</h3><p>Утверждаем финальную песню. После полной оплаты передаём согласованные материалы.</p></div>
+  </div>
+</section>
+<section id="order"><div class="contact"><div><div class="eyebrow">04 / Начнём с идеи</div><h2>Какую песню<br>хочется спеть?</h2><p>Расскажите о возрасте исполнителя, любимой музыке и планах на песню.</p></div><div class="contact-links"><p id="contact-context" aria-live="polite">Выберите удобный мессенджер и напишите мне напрямую.</p><div class="contact-actions"><a id="contact-tg" class="btn" href="https://t.me/stawross?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B5%D1%81%D0%BD%D1%8E." target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a><a id="contact-wa" class="btn whatsapp" href="https://wa.me/995579045269?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B5%D1%81%D0%BD%D1%8E." target="_blank" rel="noopener noreferrer">Написать в WhatsApp ↗</a></div><p><a href="https://t.me/stawross" target="_blank" rel="noopener noreferrer">Telegram: @stawross</a><br><a href="https://wa.me/995579045269" target="_blank" rel="noopener noreferrer">WhatsApp: +995 579 045 269</a></p><p class="note">Откроется чат. Проверьте текст и нажмите «Отправить» в мессенджере.</p></div></div></section></main><footer>
 <span>© CREAMIX STUDIO</span>
 <span>Песня начинается с идеи.</span></footer></div><script>
   
