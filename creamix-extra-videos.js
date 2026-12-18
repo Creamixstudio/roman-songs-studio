@@ -30,9 +30,18 @@
         </video>
         <figcaption>«Снег на капюшоне»</figcaption>
       </figure>
+      <figure class="creamix-video-card" id="creamix-studio-0277">
+        <video controls playsinline preload="none"
+               poster="creamix-studio-0277.jpg"
+               aria-label="Запись вокала в студии">
+          <source src="creamix-studio-0277.mp4" type="video/mp4">
+          Ваш браузер не поддерживает видео.
+        </video>
+        <figcaption>Запись вокала в студии</figcaption>
+      </figure>
     `);
 
-    grid.querySelectorAll('#creamix-stage-performance video, #creamix-sneg-kapushone video')
+    grid.querySelectorAll('#creamix-stage-performance video, #creamix-sneg-kapushone video, #creamix-studio-0277 video')
       .forEach(video => video.addEventListener('play', () => {
         document.querySelectorAll('audio,video').forEach(other => {
           if (other !== video) other.pause();
