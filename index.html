@@ -1398,10 +1398,46 @@ if (steshaReleases && !document.querySelector('#stesha-sneg')) {
   `);
 }
 
+/* Два официальных релиза Roman Bytskevich */
+const romanReleaseSection = document.querySelector('#official-releases');
+if (romanReleaseSection) {
+  [
+    {id:'roman-bo-no-bo', title:'bo no bo — Roman Bytskevich',
+     src:'https://music.yandex.ru/iframe/album/43562096/track/154843482'},
+    {id:'roman-can-you-hear-me', title:'Can you hear me — Roman Bytskevich',
+     src:'https://music.yandex.ru/iframe/album/44056683/track/156018502'}
+  ].forEach((release, i) => {
+    if (document.getElementById(release.id)) return;
+    const card = document.createElement('div');
+    card.id = release.id;
+    card.style.cssText =
+      'position:relative;min-width:0;padding:45px 22px 22px;' +
+      'border:1px solid #775263;border-top:3px solid #e8a8bc;' +
+      'border-radius:16px;background:#171820;' +
+      'box-shadow:0 15px 35px rgba(0,0,0,.22)';
+    const number = document.createElement('span');
+    number.textContent = String(i + 6).padStart(2, '0');
+    number.style.cssText =
+      'position:absolute;top:17px;left:22px;color:#e8a8bc;' +
+      'font-size:12px;letter-spacing:3px';
+    const player = document.createElement('iframe');
+    player.title = release.title;
+    player.src = release.src;
+    player.width = '614';
+    player.height = '244';
+    player.style.cssText =
+      'border:none;width:100%;height:244px;display:block;border-radius:10px';
+    player.setAttribute('allow', 'clipboard-write');
+    player.loading = 'lazy';
+    card.append(number, player);
+    romanReleaseSection.append(card);
+  });
+}
+
   /* Утверждённый порядок официальных релизов. */
 const orderedReleases = document.querySelector('#official-releases');
 if (orderedReleases) {
-  ['stesha-sneg','polina-odno-mgnovenie','ovdak-lslb','rodj-runaway','moskva13-cosmos'].forEach(id => {
+  ['stesha-sneg','polina-odno-mgnovenie','ovdak-lslb','rodj-runaway','moskva13-cosmos','roman-bo-no-bo','roman-can-you-hear-me'].forEach(id => {
     const card = document.getElementById(id);
     if (card) orderedReleases.append(card);
   });
