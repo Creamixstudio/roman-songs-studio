@@ -611,6 +611,11 @@ letter.style.setProperty('-webkit-text-fill-color', shades[i % 7], 'important');
 
 #process .process-intro{font-size:16px;line-height:1.75;color:var(--muted);max-width:950px;margin:20px 0 0}
 @media(max-width:650px){#process .process-intro{font-size:14px}}
+
+/* Чуть крупнее фирменный заголовок; оформление и анимация без изменений. */
+.hero h1{font-size:clamp(54px,6.9vw,100px)}
+@media (min-width:651px) and (max-width:900px){.hero h1{font-size:64px}}
+@media (max-width:650px){.hero h1{font-size:clamp(57px,17vw,66px)}}
 </style></head><body><div class="wrap"><nav><a class="brand" href="#">CREAMIX STUDIO<span>АВТОРСКАЯ МУЗЫКА</span></a><div class="navlinks"><a href="#music">Музыка</a><a href="#prices">Стоимость</a><a href="#process">Как это работает</a></div><a class="pill" href="#order">Обсудить песню ↗</a></nav><main><header class="hero"><div class="hero-studio" aria-hidden="true"></div><div class="hero-content"><h1>CREAMIX<span>STUDIO</span></h1>
 <p class="intro">
   Выбирайте готовую песню или закажите свою на близкую вам тему.
