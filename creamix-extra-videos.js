@@ -33,11 +33,11 @@
       <figure class="creamix-video-card" id="creamix-studio-0277">
         <video controls playsinline preload="none"
                poster="creamix-studio-0277.jpg"
-               aria-label="Запись вокала в студии">
+               aria-label="Записываем демо дома">
           <source src="creamix-studio-0277.mp4" type="video/mp4">
           Ваш браузер не поддерживает видео.
         </video>
-        <figcaption>Запись вокала в студии</figcaption>
+        <figcaption>Записываем демо дома</figcaption>
       </figure>
     `);
 
