@@ -653,6 +653,22 @@ html.new-year-active .ny-standard{display:none!important}
 #prices .ny-package-price del{font-size:.87em;font-weight:400;color:#bbb0bc;text-decoration-thickness:1px}
 #prices .ny-package-price strong{color:#f5d399;font-weight:700}
 @media(max-width:650px){#new-year-offer{margin:20px auto 0;border-radius:9px}.ny-banner-footer{padding:14px;align-items:stretch;flex-direction:column;gap:12px;font-size:12px}.ny-banner-footer .btn{justify-content:center;min-height:44px}}
+
+/* Ледяные узоры вокруг виниловой ёлки. */
+#new-year-offer{position:relative;isolation:isolate;overflow:visible}
+#new-year-offer .ny-banner-link{overflow:hidden;border-radius:15px 15px 0 0}
+#new-year-offer .ny-banner-footer{border-radius:0 0 15px 15px}
+.ny-frost{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible}
+.ny-frost span{position:absolute;display:block;font-family:Georgia,serif;font-size:34px;line-height:1;color:#d9efef;opacity:.73;text-shadow:0 0 12px rgba(181,235,229,.48),0 0 19px rgba(245,191,218,.35);transform:rotate(12deg)}
+.ny-frost span:nth-child(1){top:-19px;left:-18px;font-size:42px}
+.ny-frost span:nth-child(2){top:26px;left:-16px;font-size:17px;opacity:.50}
+.ny-frost span:nth-child(3){top:43%;left:-22px;font-size:30px;transform:rotate(-18deg);opacity:.62}
+.ny-frost span:nth-child(4){top:-16px;right:-16px;font-size:44px;transform:rotate(-15deg)}
+.ny-frost span:nth-child(5){top:32%;right:-17px;font-size:19px;opacity:.52}
+.ny-frost span:nth-child(6){bottom:16%;right:-20px;font-size:30px}
+.ny-frost span:nth-child(7){bottom:-9px;left:45px;font-size:18px;opacity:.60}
+.ny-frost span:nth-child(8){bottom:-18px;right:13px;font-size:36px;transform:rotate(-12deg)}
+@media(max-width:650px){#new-year-offer .ny-banner-link{border-radius:8px 8px 0 0}#new-year-offer .ny-banner-footer{border-radius:0 0 8px 8px}.ny-frost span:nth-child(1),.ny-frost span:nth-child(4){font-size:27px;top:-12px}.ny-frost span:nth-child(1){left:-12px}.ny-frost span:nth-child(4){right:-12px}.ny-frost span:nth-child(3),.ny-frost span:nth-child(6){font-size:21px}.ny-frost span:nth-child(3){left:-14px}.ny-frost span:nth-child(6){right:-14px}.ny-frost span:nth-child(2){left:-10px}.ny-frost span:nth-child(5){right:-10px}.ny-frost span:nth-child(8){font-size:25px;bottom:-12px}}
 </style><script>document.documentElement.classList.toggle('new-year-active',Date.now()<Date.parse('2027-01-01T00:00:00+03:00'));</script></head><body><div class="wrap"><nav><a class="brand" href="#">CREAMIX STUDIO<span>АВТОРСКАЯ МУЗЫКА</span></a><div class="navlinks"><a href="#music">Музыка</a><a href="#prices">Стоимость</a><a href="#process">Как это работает</a></div><a class="pill" href="#order">Обсудить песню ↗</a></nav><main><header class="hero"><div class="hero-studio" aria-hidden="true"></div><div class="hero-content"><h1>CREAMIX<span>STUDIO</span></h1>
 <p class="intro">
   Выбирайте готовую песню или закажите свою на близкую вам тему.
@@ -671,6 +687,9 @@ html.new-year-active .ny-standard{display:none!important}
   <a class="btn btn-secondary" href="#prices" aria-label="Узнать стоимость"><span class="hero-action-label">Узнать стоимость</span><span class="hero-action-compact">Стоимость</span><span class="hero-action-arrow" aria-hidden="true">↗</span></a>
   <a class="btn btn-secondary" href="#terms" aria-label="Условия сотрудничества"><span class="hero-action-label">Условия сотрудничества</span><span class="hero-action-compact">Условия</span><span class="hero-action-arrow" aria-hidden="true">↗</span></a>
 </div></div></header><section id="new-year-offer" class="ny-only" aria-label="Новогоднее предложение Creamix Studio">
+  <div class="ny-frost" aria-hidden="true">
+    <span>❄︎</span><span>✳︎</span><span>❄︎</span><span>❄︎</span><span>✳︎</span><span>❄︎</span><span>✳︎</span><span>❄︎</span>
+  </div>
   <a class="ny-banner-link" href="#prices" aria-label="Посмотреть новогодние цены: две песни 100 000 рублей, три песни 135 000 рублей, четыре песни 180 000 рублей">
     <img src="creamix-new-year-2026.webp" width="1672" height="941" alt="Ёлка из виниловых пластинок. Новогодняя акция до 31 декабря: 2 песни — 100 000 ₽, 3 песни — 135 000 ₽, 4 песни — 180 000 ₽." loading="eager" decoding="async">
   </a>
