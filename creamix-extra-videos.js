@@ -39,9 +39,18 @@
         </video>
         <figcaption>Записываем демо дома</figcaption>
       </figure>
+      <figure class="creamix-video-card" id="creamix-concert-1861">
+        <video controls playsinline preload="none"
+               poster="creamix-concert-1861.jpg"
+               aria-label="Кадры с концерта">
+          <source src="creamix-concert-1861.mp4" type="video/mp4">
+          Ваш браузер не поддерживает видео.
+        </video>
+        <figcaption>Кадры с концерта</figcaption>
+      </figure>
     `);
 
-    grid.querySelectorAll('#creamix-stage-performance video, #creamix-sneg-kapushone video, #creamix-studio-0277 video')
+    grid.querySelectorAll('#creamix-stage-performance video, #creamix-sneg-kapushone video, #creamix-studio-0277 video, #creamix-concert-1861 video')
       .forEach(video => video.addEventListener('play', () => {
         document.querySelectorAll('audio,video').forEach(other => {
           if (other !== video) other.pause();
