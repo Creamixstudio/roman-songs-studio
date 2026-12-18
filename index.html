@@ -669,7 +669,23 @@ html.new-year-active .ny-standard{display:none!important}
 .ny-frost span:nth-child(7){bottom:-9px;left:45px;font-size:18px;opacity:.60}
 .ny-frost span:nth-child(8){bottom:-18px;right:13px;font-size:36px;transform:rotate(-12deg)}
 @media(max-width:650px){#new-year-offer .ny-banner-link{border-radius:8px 8px 0 0}#new-year-offer .ny-banner-footer{border-radius:0 0 8px 8px}.ny-frost span:nth-child(1),.ny-frost span:nth-child(4){font-size:27px;top:-12px}.ny-frost span:nth-child(1){left:-12px}.ny-frost span:nth-child(4){right:-12px}.ny-frost span:nth-child(3),.ny-frost span:nth-child(6){font-size:21px}.ny-frost span:nth-child(3){left:-14px}.ny-frost span:nth-child(6){right:-14px}.ny-frost span:nth-child(2){left:-10px}.ny-frost span:nth-child(5){right:-10px}.ny-frost span:nth-child(8){font-size:25px;bottom:-12px}}
-</style><script>document.documentElement.classList.toggle('new-year-active',Date.now()<Date.parse('2027-01-01T00:00:00+03:00'));</script></head><body><div class="wrap"><nav><a class="brand" href="#">CREAMIX STUDIO<span>АВТОРСКАЯ МУЗЫКА</span></a><div class="navlinks"><a href="#music">Музыка</a><a href="#prices">Стоимость</a><a href="#process">Как это работает</a></div><a class="pill" href="#order">Обсудить песню ↗</a></nav><main><header class="hero"><div class="hero-studio" aria-hidden="true"></div><div class="hero-content"><h1>CREAMIX<span>STUDIO</span></h1>
+
+/* Ненавязчивая новогодняя мишура вдоль краёв всей страницы. */
+#ny-site-decor{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#ny-site-decor::before,#ny-site-decor::after{content:"";position:absolute;top:0;bottom:0;width:28px;background-image:url('creamix-holiday-tinsel.webp');background-repeat:repeat-y;background-size:28px auto;opacity:.72}
+#ny-site-decor::before{left:-2px;background-position:top left}
+#ny-site-decor::after{right:-2px;background-position:center right;transform:scaleX(-1)}
+#ny-site-decor span{position:absolute;color:#d9efef;opacity:.46;font-family:Georgia,serif;font-size:16px;line-height:1;text-shadow:0 0 10px rgba(181,235,229,.5)}
+#ny-site-decor span:nth-child(1){left:32px;top:14%;font-size:20px;transform:rotate(-10deg)}
+#ny-site-decor span:nth-child(2){left:38px;top:43%;font-size:12px}
+#ny-site-decor span:nth-child(3){left:30px;top:80%;font-size:16px}
+#ny-site-decor span:nth-child(4){right:35px;top:25%;font-size:13px}
+#ny-site-decor span:nth-child(5){right:31px;top:58%;font-size:19px;transform:rotate(15deg)}
+#ny-site-decor span:nth-child(6){right:34px;top:91%;font-size:13px}
+@media(max-width:900px){#ny-site-decor::before,#ny-site-decor::after{width:17px;background-size:17px auto;opacity:.62}#ny-site-decor span{display:none}}
+@media(max-width:650px){#ny-site-decor::before,#ny-site-decor::after{width:11px;background-size:11px auto;opacity:.62}}
+@media(forced-colors:active){#ny-site-decor{display:none!important}}
+</style><script>document.documentElement.classList.toggle('new-year-active',Date.now()<Date.parse('2027-01-01T00:00:00+03:00'));</script></head><body><div id="ny-site-decor" class="ny-only" aria-hidden="true"><span>❄︎</span><span>✳︎</span><span>❄︎</span><span>✳︎</span><span>❄︎</span><span>❄︎</span></div><div class="wrap"><nav><a class="brand" href="#">CREAMIX STUDIO<span>АВТОРСКАЯ МУЗЫКА</span></a><div class="navlinks"><a href="#music">Музыка</a><a href="#prices">Стоимость</a><a href="#process">Как это работает</a></div><a class="pill" href="#order">Обсудить песню ↗</a></nav><main><header class="hero"><div class="hero-studio" aria-hidden="true"></div><div class="hero-content"><h1>CREAMIX<span>STUDIO</span></h1>
 <p class="intro">
   Выбирайте готовую песню или закажите свою на близкую вам тему.
 </p>
