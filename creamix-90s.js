@@ -110,6 +110,7 @@ grid-template-columns: repeat(4, minmax(0, 1fr));
 
   // Каждый трек получает свой собственный файл обложки.
   const covers = {
+    'bardak': 'cover-bardak.webp',
     'babushka':          'cover-babushka.webp',
     'na-povtore':        'cover-na-povtore.webp',
     'kukla':             'cover-kukla.webp',
